@@ -1,0 +1,411 @@
+{
+  "checked": "2026-12-03",
+  "sources": [
+    {
+      "city": "杭州",
+      "label": "土巴兔 · 杭州装修分项指南",
+      "period": "2026-01-06",
+      "url": "https://www.to8to.com/yezhu/z352971.html",
+      "marker": "2026年在杭州装修"
+    },
+    {
+      "city": "杭州",
+      "label": "贝博装饰 · 临安门店收费标准",
+      "period": "原页未列明报价日期",
+      "url": "https://www.hzbbzs.com/index.php?id=I63069360YWD3T&mod=news_detail",
+      "marker": "杭州贝博装饰"
+    },
+    {
+      "city": "温州",
+      "label": "新浪刊载 · 温州装修报价与规划指南",
+      "period": "2025年行情，2026-04-14刊载",
+      "url": "https://k.sina.com.cn/article_7857141524_1d452771401901w2j0.html",
+      "marker": "温州装修报价与规划指南"
+    },
+    {
+      "city": "温州",
+      "label": "土巴兔 · 温州鹿城预算指南",
+      "period": "2026-01-15",
+      "url": "https://www.to8to.com/yezhu/z353788.html",
+      "marker": "2026年温州装修报价"
+    },
+    {
+      "city": "杭州",
+      "label": "捷修防水 · 杭州服务报价",
+      "period": "2026年版",
+      "url": "https://www.jiexiufangshui.com/city-guides/hangzhou/",
+      "marker": "杭州防水维修费用参考（2026年）"
+    },
+    {
+      "city": "温州",
+      "label": "捷修防水 · 温州服务报价",
+      "period": "2026年版",
+      "url": "https://www.jiexiufangshui.com/city-guides/wenzhou/",
+      "marker": "温州防水维修费用参考（2026年）"
+    },
+    {
+      "city": "温州",
+      "label": "蓝燕云造价 · 温州建设工程信息价",
+      "period": "2026-10",
+      "url": "https://zj.zaojia.lanyancloud.com/wenzhou/xinxijia/2026/jianzhu?order=asc&sort=incl",
+      "marker": "温州市2026年建筑工程信息价",
+      "table": true
+    }
+  ],
+  "rows": [
+    {
+      "source": 0,
+      "group": "水电",
+      "name": "全屋水电施工",
+      "anchor": "水电改造人工约",
+      "low": 50,
+      "high": 70,
+      "unit": "㎡",
+      "scope": "仅人工；面积口径需与施工方确认"
+    },
+    {
+      "source": 0,
+      "group": "泥瓦",
+      "name": "瓷砖铺贴",
+      "anchor": "泥瓦工铺贴瓷砖人工约",
+      "low": 70,
+      "high": 90,
+      "unit": "㎡",
+      "scope": "仅人工；砖和辅材另计"
+    },
+    {
+      "source": 0,
+      "group": "墙顶面",
+      "name": "墙面腻子与乳胶漆",
+      "anchor": "墙面腻子、乳胶漆（含材料）约",
+      "low": 50,
+      "high": 80,
+      "unit": "㎡",
+      "scope": "含腻子和涂料"
+    },
+    {
+      "source": 0,
+      "group": "泥瓦",
+      "name": "普通地砖铺装",
+      "anchor": "铺贴普通地砖（含工料）约",
+      "low": 140,
+      "high": 180,
+      "unit": "㎡",
+      "scope": "普通地砖，工料合计"
+    },
+    {
+      "source": 0,
+      "group": "泥瓦",
+      "name": "复合地板铺装",
+      "anchor": "复合地板铺设（含找平）约",
+      "low": 140,
+      "high": 220,
+      "unit": "㎡",
+      "scope": "含地面找平"
+    },
+    {
+      "source": 0,
+      "group": "墙顶面",
+      "name": "直线型局部吊顶",
+      "anchor": "局部吊顶（直线型）约",
+      "low": 140,
+      "high": 200,
+      "unit": "米",
+      "scope": "按吊顶延长米"
+    },
+    {
+      "source": 0,
+      "group": "防水",
+      "name": "卫生间防水施工",
+      "anchor": "防水处理约",
+      "low": 90,
+      "high": 130,
+      "unit": "㎡",
+      "scope": "新作防水；材料品牌和涂刷遍数未列明"
+    },
+    {
+      "source": 1,
+      "group": "拆改",
+      "name": "轻质隔墙拆除",
+      "anchor": "轻质非承重隔墙拆除",
+      "low": 50,
+      "high": 60,
+      "unit": "㎡",
+      "scope": "非承重墙；含碎料归集和下楼搬运"
+    },
+    {
+      "source": 1,
+      "group": "拆改",
+      "name": "铲除旧瓷砖",
+      "anchor": "原有瓷砖/地砖铲除",
+      "low": 45,
+      "high": 55,
+      "unit": "㎡",
+      "scope": "铲面层、清松动基层，含装袋"
+    },
+    {
+      "source": 1,
+      "group": "拆改",
+      "name": "铲除旧墙面",
+      "anchor": "原有腻子乳胶漆铲除",
+      "low": 12,
+      "high": 18,
+      "unit": "㎡",
+      "scope": "铲旧腻子、清浮灰"
+    },
+    {
+      "source": 1,
+      "group": "拆改",
+      "name": "新砌轻质砖隔墙",
+      "anchor": "100mm轻质砖新建隔墙",
+      "low": 90,
+      "high": 110,
+      "unit": "㎡",
+      "scope": "100毫米厚，含拉结、挂网及双面找平"
+    },
+    {
+      "source": 1,
+      "group": "拆改",
+      "name": "轻钢龙骨隔墙",
+      "anchor": "轻钢龙骨石膏板隔墙",
+      "low": 75,
+      "high": 90,
+      "unit": "㎡",
+      "scope": "双层石膏板，隔音填充另计"
+    },
+    {
+      "source": 2,
+      "group": "设计",
+      "name": "深化设计",
+      "anchor": "设计深化：",
+      "low": 60,
+      "high": 160,
+      "unit": "㎡",
+      "scope": "需确认图纸范围"
+    },
+    {
+      "source": 2,
+      "group": "拆改",
+      "name": "现场拆除",
+      "anchor": "拆除：",
+      "low": 30,
+      "high": 60,
+      "unit": "㎡",
+      "scope": "墙体类型、清运另行确认"
+    },
+    {
+      "source": 2,
+      "group": "水电",
+      "name": "电路改造",
+      "anchor": "电路",
+      "low": 35,
+      "high": 60,
+      "unit": "米",
+      "scope": "按线路长度；材料范围待确认"
+    },
+    {
+      "source": 2,
+      "group": "水电",
+      "name": "水路改造",
+      "anchor": "水路",
+      "low": 60,
+      "high": 120,
+      "unit": "米",
+      "scope": "按管路长度；材料范围待确认"
+    },
+    {
+      "source": 2,
+      "group": "泥瓦",
+      "name": "地面找平",
+      "anchor": "地面找平：",
+      "low": 25,
+      "high": 50,
+      "unit": "㎡",
+      "scope": "找平厚度和材料另核"
+    },
+    {
+      "source": 2,
+      "group": "泥瓦",
+      "name": "木地板安装",
+      "anchor": "木地板安装：",
+      "low": 20,
+      "high": 45,
+      "unit": "㎡",
+      "scope": "安装项目；板材另核"
+    },
+    {
+      "source": 2,
+      "group": "泥瓦",
+      "name": "瓷砖铺贴",
+      "anchor": "瓷砖铺贴：",
+      "low": 60,
+      "high": 120,
+      "unit": "㎡",
+      "scope": "人工为主；材料和砖规格未列明"
+    },
+    {
+      "source": 2,
+      "group": "墙顶面",
+      "name": "墙面腻子与乳胶漆",
+      "anchor": "墙面乳胶漆：",
+      "low": 50,
+      "high": 110,
+      "unit": "㎡",
+      "scope": "含打底腻子与涂料"
+    },
+    {
+      "source": 2,
+      "group": "柜体",
+      "name": "定制柜体",
+      "anchor": "定制柜体：",
+      "low": 950,
+      "high": 1600,
+      "unit": "㎡",
+      "scope": "原文未注明投影或展开面积，询价时需确认"
+    },
+    {
+      "source": 3,
+      "group": "整屋",
+      "name": "经济型半包",
+      "anchor": "经济型（基础达标）：",
+      "low": 600,
+      "high": 850,
+      "unit": "㎡",
+      "scope": "基础施工与辅材"
+    },
+    {
+      "source": 3,
+      "group": "整屋",
+      "name": "品质型半包",
+      "anchor": "品质型（工艺精湛）：",
+      "low": 900,
+      "high": 1300,
+      "unit": "㎡",
+      "scope": "含水电换新、墙面找平和双层防水"
+    },
+    {
+      "source": 4,
+      "group": "防水",
+      "name": "厨房防水重做",
+      "anchor": "厨房防水重做",
+      "low": 85,
+      "high": 150,
+      "unit": "㎡",
+      "scope": "维修重做；拆砖及恢复费用需确认"
+    },
+    {
+      "source": 4,
+      "group": "防水",
+      "name": "阳台防水翻新",
+      "anchor": "阳台防水翻新",
+      "low": 70,
+      "high": 140,
+      "unit": "㎡",
+      "scope": "翻新项目；基层处理范围需确认"
+    },
+    {
+      "source": 4,
+      "group": "防水",
+      "name": "屋面卷材防水",
+      "anchor": "屋顶SBS卷材防水",
+      "low": 90,
+      "high": 170,
+      "unit": "㎡",
+      "scope": "SBS卷材施工"
+    },
+    {
+      "source": 4,
+      "group": "水电",
+      "name": "管道漏水维修",
+      "anchor": "管道漏水维修",
+      "low": 400,
+      "high": 1200,
+      "unit": "处",
+      "scope": "按漏点计价"
+    },
+    {
+      "source": 5,
+      "group": "防水",
+      "name": "厨房防水重做",
+      "anchor": "厨房防水重做",
+      "low": 70,
+      "high": 130,
+      "unit": "㎡",
+      "scope": "维修重做；拆砖及恢复费用需确认"
+    },
+    {
+      "source": 5,
+      "group": "防水",
+      "name": "阳台防水翻新",
+      "anchor": "阳台防水翻新",
+      "low": 60,
+      "high": 120,
+      "unit": "㎡",
+      "scope": "翻新项目；基层处理范围需确认"
+    },
+    {
+      "source": 5,
+      "group": "防水",
+      "name": "屋面卷材防水",
+      "anchor": "屋顶SBS卷材防水",
+      "low": 75,
+      "high": 150,
+      "unit": "㎡",
+      "scope": "SBS卷材施工"
+    },
+    {
+      "source": 5,
+      "group": "水电",
+      "name": "管道漏水维修",
+      "anchor": "管道漏水维修",
+      "low": 350,
+      "high": 1000,
+      "unit": "处",
+      "scope": "按漏点计价"
+    },
+    {
+      "source": 6,
+      "group": "工日",
+      "name": "装饰木工",
+      "anchor": "装饰木工",
+      "spec": "—",
+      "low": 305,
+      "high": 305,
+      "unit": "工日",
+      "scope": "建设工程人工信息价（除税）；家庭零散用工另行询价"
+    },
+    {
+      "source": 6,
+      "group": "工日",
+      "name": "一般抹灰",
+      "anchor": "抹灰工",
+      "spec": "一般抹灰",
+      "low": 285,
+      "high": 285,
+      "unit": "工日",
+      "scope": "建设工程人工信息价（除税）；家庭零散用工另行询价"
+    },
+    {
+      "source": 6,
+      "group": "工日",
+      "name": "抹灰与镶贴",
+      "anchor": "抹灰、镶贴工",
+      "spec": "—",
+      "low": 305,
+      "high": 305,
+      "unit": "工日",
+      "scope": "建设工程人工信息价（除税）；家庭零散用工另行询价"
+    },
+    {
+      "source": 6,
+      "group": "工日",
+      "name": "建筑装饰普工",
+      "anchor": "建筑、装饰普工",
+      "spec": "—",
+      "low": 220,
+      "high": 220,
+      "unit": "工日",
+      "scope": "建设工程人工信息价（除税）；家庭零散用工另行询价"
+    }
+  ]
+}
