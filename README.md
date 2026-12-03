@@ -2,6 +2,10 @@
 
 家庭装修工作台，支持按房屋记录施工进度、实际支出、地区报价和风格收藏。电脑和手机访问同一个服务地址，记录保存在服务端数据库。
 
+## 从 GitHub 托管
+
+在 [Netlify 导入项目](https://app.netlify.com/start)，选择 GitHub 和本仓库。仓库提供构建、函数与发布目录配置。家庭记录保存在站点级 Netlify Blobs，首次使用会创建空账本。
+
 ## 运行服务
 
 需要 Node.js 24。运行 `node build.mjs`，然后运行 `node server.mjs`。本机访问地址为 `http://127.0.0.1:4173`。

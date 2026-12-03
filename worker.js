@@ -17,11 +17,18 @@ function valid(r){
  return r.kind==='style'&&rooms.includes(r.room)&&link(r.url);
 }
 async function records(db,house){const q=await db.prepare('SELECT id,kind,version,data FROM family_records WHERE house=? ORDER BY rowid').bind(house).all();return q.results.map(({id,kind,version,data})=>({...JSON.parse(data),id,kind,version}))}
-export async function api(request,db){
+export function api(request,db){
+ return recordsApi(request,{list:house=>records(db,house),write:async(h,r)=>{
+ const data=JSON.stringify(r);
+ const query=r.version===0?db.prepare('INSERT OR IGNORE INTO family_records(house,kind,id,version,data) VALUES(?,?,?,1,?)').bind(h,r.kind,r.id,data):db.prepare('UPDATE family_records SET data=?,version=version+1 WHERE house=? AND kind=? AND id=? AND version=?').bind(data,h,r.kind,r.id,r.version);
+ const result=await query.run();return result.meta.changes;
+ }});
+}
+export async function recordsApi(request,storage){
  const url=new URL(request.url);
  if(url.pathname!=='/api')return json({error:'找不到页面'},404);
- const houses=merge([initial],await records(db,'_homes'));
- if(request.method==='GET'){const house=url.searchParams.get('house')||houses[0].id;if(!houses.some(x=>x.id===house))return json({error:'找不到这套房'},404);return json({houses,house,...resolveProgress(await records(db,house))})}
+ const houses=merge([initial],await storage.list('_homes'));
+ if(request.method==='GET'){const house=url.searchParams.get('house')||houses[0].id;if(!houses.some(x=>x.id===house))return json({error:'找不到这套房'},404);return json({houses,house,...resolveProgress(await storage.list(house))})}
  if(request.method!=='POST')return json({},405);
  if(request.headers.get('origin')&&request.headers.get('origin')!==url.origin)return json({},403);
  if(!request.headers.get('content-type')?.startsWith('application/json'))return json({},415);
@@ -33,7 +40,6 @@ export async function api(request,db){
  if(r.kind==='house'&&r.deleted)return json({},400);
  const h=r.kind==='house'?'_homes':v.house;
  if(h!=='_homes'&&!houses.some(x=>x.id===h)||h==='_homes'&&r.kind!=='house')return json({error:'找不到这套房'},404);
- const data=JSON.stringify(r);
- const query=r.version===0?db.prepare('INSERT OR IGNORE INTO family_records(house,kind,id,version,data) VALUES(?,?,?,1,?)').bind(h,r.kind,r.id,data):db.prepare('UPDATE family_records SET data=?,version=version+1 WHERE house=? AND kind=? AND id=? AND version=?').bind(data,h,r.kind,r.id,r.version);
- const result=await query.run();return result.meta.changes?json({ok:true}):json({error:'家人刚更新了这条记录，请关闭窗口查看最新内容再修改。'},409)
+ const changed=await storage.write(h,r);
+ return changed?json({ok:true}):json({error:'家人刚更新了这条记录，请关闭窗口查看最新内容再修改。'},409)
 }

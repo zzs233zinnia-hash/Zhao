@@ -6,3 +6,6 @@ const references='const marketData='+JSON.stringify(JSON.parse(read('reference-d
 const page=read('index.html').replace('/* CSS */',read('style.css')+'\n'+read('reference.css')).replace('// CLIENT',()=>model+'\n'+references+'\n'+read('client.js')+'\n'+read('reference-ui.js')+'\n'+read('plan-ui.js'));
 const worker=references+'\n'+read('reference-fetch.js')+'\n'+model+'\n'+read('worker.js').replace(/^(?:import [^\n]+;\s*)+/,'')+'\nconst page='+JSON.stringify(page)+';\n'+read('serve.js');
 fs.writeFileSync('dist/server/index.js',worker);
+
+fs.mkdirSync('dist/public',{recursive:true});
+fs.writeFileSync('dist/public/index.html',page);
