@@ -12,6 +12,12 @@ function valid(r){
  if(r.kind==='house')return money(r.budget);
  if(!str(r.note,600))return false;
  if(r.kind==='task')return allStages.includes(r.stage)&&(r.done===''||date(r.done))&&(r.due===''||date(r.due));
+ if(r.kind==='expense'&&r.payments!==undefined){
+   if(!categories.includes(r.category)||!(r.total===null||money(r.total))||!Array.isArray(r.payments)||r.payments.length>200)return false;
+   if(!r.payments.every(p=>p&&str(p.label,60)&&p.label.trim()&&money(p.amount)&&p.amount>0&&(p.date===''||date(p.date))))return false;
+   const paid=r.payments.filter(p=>p.date);
+   return money(r.amount)&&r.amount===paid.reduce((sum,p)=>sum+p.amount,0)&&r.date===(paid.map(p=>p.date).sort().pop()||'');
+ }
  if(r.kind==='expense')return money(r.amount)&&r.amount>0&&categories.includes(r.category)&&date(r.date);
  if(r.kind==='price')return str(r.city,50)&&r.city.trim()&&str(r.unit,16)&&r.unit.trim()&&money(r.amount)&&r.amount>0&&date(r.date)&&str(r.source,120);
  return r.kind==='style'&&rooms.includes(r.room)&&link(r.url);
@@ -32,7 +38,7 @@ export async function recordsApi(request,storage){
  if(request.method!=='POST')return json({},405);
  if(request.headers.get('origin')&&request.headers.get('origin')!==url.origin)return json({},403);
  if(!request.headers.get('content-type')?.startsWith('application/json'))return json({},415);
- const body=await request.text();if(body.length>7000)return json({},413);
+ const body=await request.text();if(body.length>64000)return json({},413);
  let v;try{v=JSON.parse(body)}catch{return json({},400)}
  if(!v?.record)return json({},400);
  const r=v.record;
