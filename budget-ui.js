@@ -11,13 +11,13 @@ function ledgerItems() { return state.items.filter(item => item.kind === 'expens
 function budgetPanel(items) {
   const grouped = items.filter(item => item.total != null);
   const total = grouped.reduce((sum,item) => sum + item.total,0);
-  const pending = grouped.reduce((sum,item) => sum + Math.max(0,item.total-item.amount),0);
+  const pending = items.reduce((sum,item) => sum + pendingAmount(item),0);
   const rows = items.map(item => {
-    const balance = item.total == null ? '总费用待设置' :
+    const balance = item.budgetOnly ? '预算 '+currency(item.total)+' · 已列待付款 '+currency(pendingAmount(item)) : item.total == null ? '总费用待设置' :
       '总费用 '+currency(item.total)+' · '+(item.total>=item.amount?'待付 ':'超付 ')+currency(Math.abs(item.total-item.amount));
     return listRow(item.name,balance+' · 已付 '+currency(item.amount),btn('管理付款','edit','',item.id));
   }).join('');
-  return '<div class="stack">'+card('小项汇总','<p class="sub">已设总费用合计 '+currency(total)+' · 待付合计 '+currency(pending)+'</p>'+rows+(rows?'':empty('添加装修小项后，可以分次登记付款。')),btn('＋ 添加小项','newItem','primary'))+
+  return '<div class="stack">'+card('小项汇总','<p class="sub">小项预算及总费用合计 '+currency(total)+' · 待付合计 '+currency(pending)+'</p>'+rows+(rows?'':empty('添加装修小项后，可以分次登记付款。')),btn('＋ 添加小项','newItem','primary'))+
     card('房屋账本',btn('下载 Excel','exportBudget')+' '+btn('设置房屋预算','budget'))+'</div>';
 }
 function addPaymentLine(payment) {
@@ -25,8 +25,13 @@ function addPaymentLine(payment) {
   line.className='paymentLine';
   line.innerHTML='<legend>付款记录</legend><label>款项名称<input data-key="label" required maxlength="60"></label>'+
     '<label>金额（元）<input data-key="amount" required type="number" min=".01" max="9999999999.99" step=".01" inputmode="decimal"></label>'+
-    '<label>实付日期（待付请留空）<input data-key="date" type="date"></label>'+btn('移除此笔','removePayment','linkbtn');
+    '<label>实付日期（待付请留空）<input data-key="date" type="date"></label><label><span><input data-key="unknown" type="checkbox"> 已付，日期未知</span></label>'+btn('移除此笔','removePayment','linkbtn');
   for(const key of ['label','amount','date'])line.querySelector('[data-key="'+key+'"]').value=key==='amount'&&payment.amount?payment.amount/100:payment[key]||'';
+  const unknown=line.querySelector('[data-key="unknown"]');
+  const dateField=line.querySelector('[data-key="date"]');
+  unknown.checked=payment.paidDateUnknown===true;
+  dateField.disabled=unknown.checked;
+  unknown.onchange=()=>{dateField.disabled=unknown.checked};
   $('#paymentLines').append(line);
   return line;
 }
@@ -36,7 +41,7 @@ function openBudgetItem(item) {
   const rows=item?ledgerPayments(item):[];
   const cost=item?.total == null ? '' : item.total/100;
   dialog(item?'管理小项付款':'添加装修小项',
-    field('name','装修小项',item?.name||'')+field('total','小项总费用（元）',cost,'number',null,false)+
+    field('name','装修小项',item?.name||'')+field('total',item?.budgetOnly?'小项预算（元）':'小项总费用（元）',cost,'number',null,false)+
     field('category','类别',item?.category||categories[0],'text',categories)+
     '<div id="paymentLines"></div>'+btn('＋ 添加付款','addPayment')+
     field('note','备注（选填）',item?.note||'','textarea',null,false),
@@ -47,9 +52,10 @@ function readBudgetItem(form) {
   const values=new FormData(form);
   const payments=[...form.querySelectorAll('.paymentLine')].map(line=>{
     const value=key=>line.querySelector('[data-key="'+key+'"]').value.trim();
-    return {label:value('label'),amount:Math.round(Number(value('amount'))*100),date:value('date')};
+    const unknown=line.querySelector('[data-key="unknown"]').checked;
+    return {...(unknown?{paidDateUnknown:true}:{}),label:value('label'),amount:Math.round(Number(value('amount'))*100),date:unknown?'':value('date')};
   });
-  const paid=payments.filter(p=>p.date);
+  const paid=payments.filter(paymentIsPaid);
   return {...edit.record,name:values.get('name').trim(),category:values.get('category'),note:values.get('note').trim(),
     total:values.get('total')===''?null:Math.round(Number(values.get('total'))*100),payments,
     amount:paid.reduce((sum,p)=>sum+p.amount,0),date:paid.map(p=>p.date).sort().pop()||''};
@@ -84,7 +90,7 @@ document.addEventListener('click',e=>{
   const item=ledgerItems().find(item=>item.id===$('#paymentItem').value);
   if(!item)return;
   openBudgetItem(item);
-  const unpaid=[...document.querySelectorAll('.paymentLine')].find(line=>!line.querySelector('[data-key="date"]').value);
+  const unpaid=[...document.querySelectorAll('.paymentLine')].find(line=>!line.querySelector('[data-key="unknown"]').checked&&!line.querySelector('[data-key="date"]').value);
   if(unpaid){unpaid.querySelector('[data-key="date"]').focus();return}
   addPaymentLine({label:nextPaymentName(),date:today()}).querySelector('[data-key="amount"]').focus();
 });

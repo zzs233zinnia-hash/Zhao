@@ -1,3 +1,8 @@
+export function paymentIsPaid(payment) { return Boolean(payment.date || payment.paidDateUnknown === true); }
+export function pendingAmount(item) {
+  if (item.budgetOnly) return (item.payments || []).filter(p => !paymentIsPaid(p)).reduce((sum,p) => sum+p.amount,0);
+  return item.total == null ? 0 : Math.max(0,item.total-item.amount);
+}
 export const stages=['前期准备','拆改施工','水电施工','泥木施工','油漆收尾','安装入住'];
 export const starter=[
  ['量房，确认家人的居住需求','列出房间用途、收纳和无障碍需求。'],['定方案和装修预算','确认设计图、施工范围和预算。'],

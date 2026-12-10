@@ -15,11 +15,11 @@ function btn(label,act,cls='',id=''){return '<button type="button" class="'+cls+
 function house(){return state.houses.find(x=>x.id===state.house)}
 function activeStages(){const type=state.plan?.type||planTypes[0];const visible=state.items.filter(x=>x.kind==='task');return allStages.filter(stage=>progressTemplates[type].some(x=>x.stage===stage)||visible.some(x=>x.stage===stage))}
 function tasks(){return state.items.filter(x=>x.kind==='task').sort((a,b)=>allStages.indexOf(a.stage)-allStages.indexOf(b.stage)||String(a.due||'9999').localeCompare(b.due||'9999'))}
-function expenses(){return paymentRows(ledgerItems()).filter(p=>p.date).sort((a,b)=>b.date.localeCompare(a.date))}
+function expenses(){return paymentRows(ledgerItems()).filter(paymentIsPaid).sort((a,b)=>b.date.localeCompare(a.date))}
 function metric(label,value,detail,i){return '<div class="metric"><label>'+icon(i)+label+'</label><strong>'+value+'</strong><small>'+detail+'</small></div>'}
 function listRow(name,info,actions,extra=''){return '<div class="entry"><div><b>'+esc(name)+'</b><small>'+esc(info)+'</small>'+extra+'</div><div class="group">'+actions+'</div></div>'}
 function taskRow(r,short=false){return listRow(r.name,[r.stage,r.done?'完成于 '+r.done:r.due?'计划 '+r.due:'待办',short?'':r.note].filter(Boolean).join(' · '),btn(r.done?'已完成':'完成',r.done?'edit':'done','',r.id)+(short?'':btn('编辑','edit','linkbtn',r.id)))}
-function expenseRow(r){return listRow(r.name,[r.date,r.category,r.note].filter(Boolean).join(' · '),'<b class="money spend">'+currency(r.amount)+'</b>'+btn('编辑','edit','linkbtn',r.id))}
+function expenseRow(r){return listRow(r.name,[r.date||'日期未知',r.category,r.note].filter(Boolean).join(' · '),'<b class="money spend">'+currency(r.amount)+'</b>'+btn('编辑','edit','linkbtn',r.id))}
 function card(title,body,action=''){return '<section class="card"><div class="sect"><h2>'+esc(title)+'</h2>'+action+'</div>'+body+'</section>'}
 function empty(s){return '<p class="empty">'+esc(s)+'</p>'}
 function metricsBudget(h,spent){return '<div class="metrics">'+metric('装修总预算',h.budget?currency(h.budget):'待设置','整套房的计划金额',2)+metric('实际已花',currency(spent),'所有支出合计',2)+metric(h.budget&&spent>h.budget?'已超预算':'剩余预算',h.budget?currency(Math.abs(h.budget-spent)):'—',h.budget?'按实际支出计算':'设置预算后显示',3)+'</div>'}

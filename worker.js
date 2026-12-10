@@ -1,4 +1,4 @@
-import {initial,seedTasks,stages,categories,rooms,merge} from './model.js';
+import {paymentIsPaid,initial,seedTasks,stages,categories,rooms,merge} from './model.js';
 import {planTypes,allStages,progressTemplates,resolveProgress} from './plans.js';
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}});
 const safeId=x=>typeof x==='string'&&/^[a-zA-Z0-9-]{1,64}$/.test(x);
@@ -14,8 +14,8 @@ function valid(r){
  if(r.kind==='task')return allStages.includes(r.stage)&&(r.done===''||date(r.done))&&(r.due===''||date(r.due));
  if(r.kind==='expense'&&r.payments!==undefined){
    if(!categories.includes(r.category)||!(r.total===null||money(r.total))||!Array.isArray(r.payments)||r.payments.length>200)return false;
-   if(!r.payments.every(p=>p&&str(p.label,60)&&p.label.trim()&&money(p.amount)&&p.amount>0&&(p.date===''||date(p.date))))return false;
-   const paid=r.payments.filter(p=>p.date);
+   if(!r.payments.every(p=>p&&str(p.label,60)&&p.label.trim()&&money(p.amount)&&p.amount>0&&(p.date===''||date(p.date))&&(p.paidDateUnknown===undefined||(p.paidDateUnknown===true&&p.date===''))))return false;
+   const paid=r.payments.filter(paymentIsPaid);
    return money(r.amount)&&r.amount===paid.reduce((sum,p)=>sum+p.amount,0)&&r.date===(paid.map(p=>p.date).sort().pop()||'');
  }
  if(r.kind==='expense')return money(r.amount)&&r.amount>0&&categories.includes(r.category)&&date(r.date);
